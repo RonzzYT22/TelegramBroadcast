@@ -4,8 +4,8 @@ use crate::broadcast::report::NotifyMsg;
 use crate::errors::{classify, retry_delay, Outcome};
 use crate::groups::{add_blacklist_entry, decode_peer_ref};
 use crate::models::{
-    BlSource, BlacklistEntry, BlacklistFile, GroupEntry, GroupResult, GroupsFile, HistoryFile, Run,
-    SendMode, Settings, Totals,
+    to_wib, BlSource, BlacklistEntry, BlacklistFile, GroupEntry, GroupResult, GroupsFile,
+    HistoryFile, Run, SendMode, Settings, Totals,
 };
 use crate::storage::JsonStore;
 use crate::ui::theme::{ICON_ABORT, ICON_WARN};
@@ -85,13 +85,14 @@ impl Engine {
         let (targets, skipped_bl) = select_targets(&groups, &blacklist);
 
         let started = Utc::now();
-        let today = started.date_naive();
+        let started_wib = to_wib(started);
+        let today = started_wib.date_naive();
         let sent_before_run = self.history.read(|h| daily_sent_for_date(h, today)).await;
 
         let mut run = Run {
             run_id: format!(
                 "{}-{}",
-                started.format("%Y%m%dT%H%M%S"),
+                started_wib.format("%Y%m%dT%H%M%S"),
                 job_id.unwrap_or(0)
             ),
             job_id,
@@ -156,7 +157,7 @@ impl Engine {
                     ICON_WARN,
                     "Batas Harian Tercapai",
                     &format!("Terkirim hari ini mencapai {}", st.daily_send_limit),
-                    "Tunggu pergantian hari UTC atau naikkan daily_send_limit.",
+                    "Tunggu pergantian hari WIB atau naikkan daily_send_limit.",
                 )));
                 break;
             }

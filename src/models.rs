@@ -1,5 +1,12 @@
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, FixedOffset, Utc};
 use serde::{Deserialize, Serialize};
+
+pub fn to_wib(dt: DateTime<Utc>) -> DateTime<FixedOffset> {
+    match FixedOffset::east_opt(7 * 3600) {
+        Some(wib) => dt.with_timezone(&wib),
+        None => dt.fixed_offset(),
+    }
+}
 
 fn v1() -> u32 {
     1

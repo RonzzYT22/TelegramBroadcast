@@ -18,7 +18,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use thiserror::Error;
-use tokio::sync::{mpsc, watch};
+use tokio::sync::{mpsc, watch, Notify};
 
 const BACKOFF_BASE_SECS: u64 = 5;
 const BACKOFF_MAX_SECS: u64 = 120;
@@ -70,6 +70,7 @@ pub struct Ctx {
     pub history: JsonStore<HistoryFile>,
     pub notify: mpsc::UnboundedSender<NotifyMsg>,
     pub active_run: Arc<AtomicBool>,
+    pub schedule_wake: Arc<Notify>,
 }
 
 impl Ctx {
@@ -93,6 +94,7 @@ impl Ctx {
             history: JsonStore::open(account_dir.join("history.json")).await?,
             notify,
             active_run: Arc::new(AtomicBool::new(false)),
+            schedule_wake: Arc::new(Notify::new()),
         })
     }
 
@@ -297,6 +299,7 @@ pub async fn run_worker(
         history: JsonStore::open(account_dir.join("history.json")).await?,
         notify,
         active_run: Arc::new(AtomicBool::new(false)),
+        schedule_wake: Arc::new(Notify::new()),
     });
 
     if let Ok(aborted) = ctx

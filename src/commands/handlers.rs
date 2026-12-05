@@ -10,7 +10,9 @@ use crate::groups::{
     self, add_blacklist_entry, clear_auto_blacklist, encode_peer_ref, paginate,
     remove_blacklist_entry, resolve_group, update_blacklist_reason, PAGE_SIZE,
 };
-use crate::models::{BlSource, Content, GroupEntry, Job, JobKind, JobState, SendMode, UiStyle};
+use crate::models::{
+    to_wib, BlSource, Content, GroupEntry, Job, JobKind, JobState, SendMode, UiStyle,
+};
 use crate::scheduler::cancel_all_interval_jobs;
 use crate::ui::theme::{ICON_ABORT, ICON_PAUSE, ICON_RUN, ICON_WARN};
 use crate::ui::views::{self, StatusView};
@@ -58,7 +60,7 @@ pub async fn status(ctx: &Arc<Ctx>) -> Result<()> {
                 .count()
         })
         .await;
-    let today = Utc::now().date_naive();
+    let today = to_wib(Utc::now()).date_naive();
     let sent_today = ctx.history.read(|h| daily_sent_for_date(h, today)).await;
 
     let text = views::status(
@@ -212,7 +214,7 @@ pub async fn schedule(
     };
 
     let now = Utc::now();
-    let next_run = now + Duration::minutes(minutes as i64);
+    let next_interval = now + Duration::minutes(minutes as i64);
     let job_id = ctx
         .jobs
         .update(|j| {
@@ -226,7 +228,8 @@ pub async fn schedule(
                 state: JobState::Scheduled,
                 created_at: now,
                 last_run_at: None,
-                next_run_at: Some(next_run),
+                // Jalankan broadcast pertama langsung saat schedule dibuat.
+                next_run_at: Some(now),
             });
             id
         })
@@ -235,7 +238,10 @@ pub async fn schedule(
     let mut reply = views::action_ok(
         style,
         &format!("Job #{job_id} Dijadwalkan (tiap {minutes}m)"),
-        &format!("Next run: {}", next_run.format("%Y-%m-%d %H:%M UTC")),
+        &format!(
+            "Broadcast pertama langsung dijalankan. Berikutnya: {}",
+            to_wib(next_interval).format("%Y-%m-%d %H:%M WIB")
+        ),
     );
     if minutes < 30 {
         reply.push_str("\n\n");
@@ -247,7 +253,9 @@ pub async fn schedule(
             "Pertimbangkan interval >= 30m agar akun tetap aman.",
         ));
     }
-    respond(ctx, &reply).await
+    respond(ctx, &reply).await?;
+    ctx.schedule_wake.notify_one();
+    Ok(())
 }
 
 pub async fn jobs(ctx: &Arc<Ctx>) -> Result<()> {

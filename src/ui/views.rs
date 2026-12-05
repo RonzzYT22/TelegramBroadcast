@@ -1,7 +1,7 @@
 use crate::broadcast::control::{ActiveProgress, RunState};
 use crate::models::{
-    BlSource, BlacklistEntry, GroupEntry, Job, JobKind, JobState, Run, SendMode, Settings, Totals,
-    UiStyle,
+    to_wib, BlSource, BlacklistEntry, GroupEntry, Job, JobKind, JobState, Run, SendMode, Settings,
+    Totals, UiStyle,
 };
 use crate::ui::format::{
     escape_html, pad_left, pad_right, percent, progress_bar, render_style, sanitize_table_text,
@@ -376,7 +376,7 @@ pub fn jobs(style: UiStyle, list: &[Job]) -> String {
         pad_right("St", 4),
         pad_right("Intv", 5),
         pad_right("Mod", 3),
-        pad_right("Next(UTC)", 11)
+        pad_right("Next(WIB)", 11)
     )];
 
     for j in list {
@@ -398,7 +398,7 @@ pub fn jobs(style: UiStyle, list: &[Job]) -> String {
         };
         let next = j
             .next_run_at
-            .map(|t| t.format("%m-%d %H:%M").to_string())
+            .map(|t| to_wib(t).format("%m-%d %H:%M").to_string())
             .unwrap_or_else(|| "-".to_string());
         rows.push(format!(
             "{id} {} {} {mode} {}",

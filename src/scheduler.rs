@@ -160,6 +160,7 @@ pub async fn run_scheduler(ctx: Arc<Ctx>, mut shutdown: watch::Receiver<bool>) {
                 }
             }
             _ = tick.tick() => {}
+            _ = ctx.schedule_wake.notified() => {}
         }
 
         if let Some(h) = &active_job_task {
