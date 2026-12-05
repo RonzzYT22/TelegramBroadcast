@@ -37,6 +37,7 @@ pub enum Cmd {
     History(usize),
     SetDelay(u64, u64),
     SetStyle(UiStyle),
+    SetMode(SendMode),
     Help,
     Unknown,
 }
@@ -246,6 +247,14 @@ pub fn parse_with_body_offset(input: &str) -> Option<(Cmd, Option<usize>)> {
                 } else {
                     Cmd::Unknown
                 }
+            } else if v.len() == 2 && v[0].eq_ignore_ascii_case("mode") {
+                if v[1].eq_ignore_ascii_case("copy") {
+                    Cmd::SetMode(SendMode::Copy)
+                } else if v[1].eq_ignore_ascii_case("forward") {
+                    Cmd::SetMode(SendMode::Forward)
+                } else {
+                    Cmd::Unknown
+                }
             } else {
                 Cmd::Unknown
             }
@@ -399,6 +408,12 @@ mod tests {
         );
         assert_eq!(parse("/set style rich"), Some(Cmd::SetStyle(UiStyle::Rich)));
         assert_eq!(parse("/set style fancy"), Some(Cmd::Unknown));
+        assert_eq!(parse("/set mode copy"), Some(Cmd::SetMode(SendMode::Copy)));
+        assert_eq!(
+            parse("/set mode forward"),
+            Some(Cmd::SetMode(SendMode::Forward))
+        );
+        assert_eq!(parse("/set mode invalid"), Some(Cmd::Unknown));
     }
 
     #[test]

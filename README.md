@@ -84,7 +84,7 @@ Pastikan `TG_API_ID` dan `TG_API_HASH` sudah didapat dari [my.telegram.org](http
 | `config.toml` (`enabled`) | Aktifkan atau nonaktifkan worker akun | `true` | Ya |
 | `config.toml` (`api_id`, `api_hash`) | Override kredensial per akun | `123456` | Tidak |
 | `settings.json` (`delay_min_secs`, `delay_max_secs`) | Rentang jeda acak antar grup (detik) | `3` dan `7` | Otomatis |
-| `settings.json` (`default_mode`) | Mode kirim bawaan (`copy` / `forward`) | `"copy"` | Otomatis |
+| `settings.json` (`default_mode`) | Mode kirim bawaan (ubah via `/set mode`) | `"copy"` | Otomatis |
 | `settings.json` (`daily_send_limit`) | Batas kirim harian per akun | `1000` | Otomatis |
 | `settings.json` (`max_flood_wait_secs`) | Batas tunggu `FLOOD_WAIT` (detik) | `600` | Otomatis |
 | `settings.json` (`max_slowmode_wait_secs`) | Batas tunggu slowmode (detik) | `30` | Otomatis |
@@ -103,9 +103,9 @@ Semua command dapat dikirim di **Saved Messages**, atau langsung di dalam grup/c
 |---|---|---|
 | `/broadcast <teks>` | Kirim teks ke grup aktif non-blacklist | `/broadcast Promo hari ini` |
 | `/broadcast` | Kirim media caption atau reply pesan/album | `/broadcast` (reply pesan) |
-| `/broadcast forward` | Kirim reply dengan label forwarded | `/broadcast forward` |
+| `/broadcast forward` | Forward reply dengan label channel/user sumber | `/broadcast forward` (reply pesan) |
 | `/broadcast dry [teks]` | Simulasi kirim tanpa mengirim ke grup | `/broadcast dry Promo` |
-| `/schedule <durasi>` | Jadwalkan broadcast rutin (`m` / `h`) | `/schedule 2h Promo` |
+| `/schedule <durasi>` | Jadwalkan broadcast (`[forward]` untuk label asal) | `/schedule 2h forward` (reply pesan) |
 | `/jobs` | Lihat daftar jadwal aktif | `/jobs` |
 | `/deljob <id>` | Hapus jadwal berdasarkan ID | `/deljob 1` |
 
@@ -142,6 +142,7 @@ Semua command dapat dikirim di **Saved Messages**, atau langsung di dalam grup/c
 |---|---|---|
 | `/history [n]` | Lihat ringkasan `n` broadcast terakhir | `/history 5` |
 | `/set delay <min> <max>` | Ubah jeda acak antar grup (detik) | `/set delay 5 12` |
+| `/set mode <copy\|forward>` | Ubah mode bawaan (`copy` tanpa label, `forward` bawa label) | `/set mode forward` |
 | `/set style <rich\|plain>` | Ubah format balasan bot | `/set style plain` |
 | `/help` | Tampilkan panduan ringkas | `/help` |
 

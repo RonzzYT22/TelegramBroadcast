@@ -32,6 +32,7 @@ pub async fn handle(
         }
         Cmd::SetDelay(min, max) => handlers::set_delay(&ctx, min, max).await?,
         Cmd::SetStyle(style) => handlers::set_style(&ctx, style).await?,
+        Cmd::SetMode(mode) => handlers::set_mode(&ctx, mode).await?,
         Cmd::History(n) => handlers::history(&ctx, n).await?,
         Cmd::Sync => handlers::sync(&ctx).await?,
         Cmd::Groups(page) => handlers::list_groups(&ctx, page).await?,

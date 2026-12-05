@@ -412,6 +412,25 @@ pub async fn set_style(ctx: &Arc<Ctx>, new_style: UiStyle) -> Result<()> {
     respond(ctx, &reply).await
 }
 
+pub async fn set_mode(ctx: &Arc<Ctx>, new_mode: SendMode) -> Result<()> {
+    let style = ctx.settings.read(|s| s.ui_style).await;
+    ctx.settings
+        .update(|s| {
+            s.default_mode = new_mode;
+        })
+        .await?;
+    let label = match new_mode {
+        SendMode::Copy => "copy (tanpa label forward)",
+        SendMode::Forward => "forward (dengan label Forwarded from)",
+    };
+    let reply = views::action_ok(
+        style,
+        "Mode Default Diperbarui",
+        &format!("Mode kirim bawaan sekarang: {label}."),
+    );
+    respond(ctx, &reply).await
+}
+
 pub async fn history(ctx: &Arc<Ctx>, n: usize) -> Result<()> {
     let style = ctx.settings.read(|s| s.ui_style).await;
     let runs = ctx.history.read(|h| h.runs.clone()).await;

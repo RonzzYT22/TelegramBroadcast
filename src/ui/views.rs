@@ -74,6 +74,7 @@ pub fn help(style: UiStyle) -> String {
 /groups [hal]       daftar grup\n\
 /history [n]        riwayat run\n\
 /set delay min max  jeda (detik)\n\
+/set mode copy|fwd  mode kirim\n\
 /set style rich|pl  gaya pesan</pre></blockquote>"
     );
     render_style(style, html)
