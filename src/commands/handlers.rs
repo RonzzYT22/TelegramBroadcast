@@ -705,13 +705,3 @@ pub async fn clear_bl_auto(ctx: &Arc<Ctx>) -> Result<()> {
     );
     respond(ctx, &reply).await
 }
-
-pub async fn unknown(ctx: &Arc<Ctx>) -> Result<()> {
-    let style = ctx.settings.read(|s| s.ui_style).await;
-    let reply = views::action_warn(
-        style,
-        "Command Tidak Dikenali",
-        "Ketik /help untuk melihat daftar perintah.",
-    );
-    respond(ctx, &reply).await
-}

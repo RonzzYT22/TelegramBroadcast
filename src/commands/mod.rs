@@ -54,7 +54,7 @@ pub async fn handle(
         Cmd::ListBl(page) => handlers::list_bl(&ctx, page).await?,
         Cmd::BlReason { id, reason } => handlers::bl_reason(&ctx, &msg, id, &reason).await?,
         Cmd::ClearBlAuto => handlers::clear_bl_auto(&ctx).await?,
-        Cmd::Unknown => handlers::unknown(&ctx).await?,
+        Cmd::Unknown => {}
     }
     // Hapus pesan command keluar di grup agar tidak terlihat anggota lain; hasil tetap dikirim ke Saved Messages.
     if from_group {

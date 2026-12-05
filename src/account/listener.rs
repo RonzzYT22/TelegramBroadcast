@@ -60,7 +60,7 @@ pub async fn listen(
                     }
 
                     if let Some((cmd, body_offset)) = parser::parse_with_body_offset(msg.text()) {
-                        if !is_saved && cmd == parser::Cmd::Unknown {
+                        if cmd == parser::Cmd::Unknown {
                             continue;
                         }
                         let ctx = Arc::clone(&ctx);
