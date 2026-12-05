@@ -162,7 +162,8 @@ Setiap run mengambil daftar grup aktif dari `groups.json` yang tidak ada di `bla
 ## Deployment
 
 > [!TIP]
-> Butuh server Pterodactyl siap pakai? Tersedia panel/server Pterodactyl mulai dari **Rp5.000/bulan** melalui bot Telegram [@RzPteroBot](https://t.me/RzPteroBot).
+> Butuh server Pterodactyl siap pakai? Tersedia panel/server Pterodactyl mulai dari **Rp5.000/bulan** di [@RzPteroBot](https://t.me/RzPteroBot).
+> Alur beli otomatis via Private Chat: kirim `/start` -> pilih `/plan` -> isi username akun panel -> pilih egg **Rust Generic** -> bayar via **QRIS** instan atau **Saldo** (`/topup`), lalu detail login panel langsung dikirim otomatis.
 
 <details open>
 <summary>Pterodactyl (egg Rust Generic tanpa modifikasi, Utama)</summary>
