@@ -1,0 +1,7 @@
+[[accounts]]
+name = "akun1"
+enabled = true
+
+[[accounts]]
+name = "akun2"
+enabled = false

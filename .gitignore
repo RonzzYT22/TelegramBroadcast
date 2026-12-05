@@ -1,0 +1,8 @@
+target/
+data/
+.env
+*.session
+*.sqlite3
+*-wal
+*-shm
+*.json.tmp
