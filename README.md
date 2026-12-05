@@ -5,7 +5,7 @@
 [![Telegram](https://img.shields.io/badge/Telegram-@ronzzyt-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ronzzyt)
 [![YouTube](https://img.shields.io/badge/YouTube-Ronzz%20YT-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/c/RonzzYT)
 
-# tg-broadcast
+# Telegram Broadcast
 
 Userbot broadcast Telegram berbasis Rust untuk mengirim pesan promosi ke banyak grup dari akun sendiri.
 
