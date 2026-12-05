@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="assets/logo.webp" alt="Logo Ronzz YT" width="110" />
+<img src="assets/logo.png" alt="Logo Ronzz YT" width="110" />
+
+[![Telegram](https://img.shields.io/badge/Telegram-@ronzzyt-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ronzzyt)
+[![YouTube](https://img.shields.io/badge/YouTube-Ronzz%20YT-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/c/RonzzYT)
 
 # tg-broadcast
 
@@ -8,7 +11,6 @@ Userbot broadcast Telegram berbasis Rust untuk mengirim pesan promosi ke banyak 
 
 ![Rust](https://img.shields.io/badge/Rust-2021-orange)
 ![grammers](https://img.shields.io/badge/grammers-0.12.0-blue)
-![License](https://img.shields.io/badge/License-TODO-lightgrey)
 
 </div>
 
@@ -24,7 +26,6 @@ Userbot broadcast Telegram berbasis Rust untuk mengirim pesan promosi ke banyak 
 - [Struktur Proyek](#struktur-proyek)
 - [Pemecahan Masalah](#pemecahan-masalah)
 - [Batasan yang Diketahui](#batasan-yang-diketahui)
-- [Lisensi dan Kontak](#lisensi-dan-kontak)
 
 ## Fitur Utama
 
@@ -255,8 +256,3 @@ Catatan: `docker-compose.yml` me-mount `config.toml` secara `:ro` (read-only), s
 - **Link invite privat (`t.me/+...` / `t.me/joinchat/...`)**: tidak dapat di-resolve di `/bl` atau `/unbl`; gunakan ID grup, `@username`, atau ketik langsung di grup.
 - **Media khusus** (game, invoice, story) yang tidak didukung `to_raw_input_media()`: otomatis jatuh ke mode `forward` dan dicatat sebagai `fallback_forward`.
 - **Album media**: hanya didukung saat me-reply salah satu item album, dan otomatis fallback ke `forward` bila ada item media yang tidak dapat disalin.
-
-## Lisensi dan Kontak
-
-- **Lisensi:** TODO (belum ada file `LICENSE` di repository).
-- **Kontak:** Telegram [@ronzzyt](https://t.me/ronzzyt) | YouTube [Ronzz YT](https://youtube.com/c/RonzzYT) | Sewa Panel Pterodactyl [@RzPteroBot](https://t.me/RzPteroBot)
